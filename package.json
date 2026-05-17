@@ -1,0 +1,22 @@
+{
+  "name": "digital-microscopy-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo for a digital microscopy education platform.",
+  "scripts": {
+    "dev": "docker compose up --build",
+    "dev:frontend": "npm --prefix apps/frontend run dev",
+    "dev:backend": "python apps/backend/manage.py runserver 0.0.0.0:8000",
+    "backend:migrate": "python apps/backend/manage.py migrate",
+    "backend:seed": "python apps/backend/manage.py seed_demo",
+    "build": "npm --prefix apps/frontend run build",
+    "lint": "npm --prefix apps/frontend run lint",
+    "typecheck": "npm --prefix apps/frontend run typecheck"
+  },
+  "workspaces": [
+    "apps/frontend"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
